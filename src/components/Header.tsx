@@ -97,11 +97,11 @@ function MobileMenu({
       aria-modal="true"
       aria-label="Mobile navigation"
       className={cn(
-        "fixed inset-0 z-40 flex flex-col bg-background transition-opacity duration-300 ease-soft",
+        "fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col border-t border-border bg-background/95 backdrop-blur-md transition-opacity duration-300 ease-soft",
         open ? "opacity-100" : "pointer-events-none opacity-0",
       )}
     >
-      <nav suppressHydrationWarning className="flex h-full flex-col justify-between overflow-y-auto px-6 pb-8 pt-24" aria-label="Mobile menu">
+      <nav suppressHydrationWarning className="mx-auto flex h-full w-full max-w-md flex-col justify-between overflow-y-auto px-5 pb-8 pt-4" aria-label="Mobile menu">
         <ul className="border-t border-border">
           {[nav[0], nav[1], nav[2], nav[3], nav[4]].map((item, i) => {
             const active = pathname === item.href;
@@ -277,7 +277,7 @@ export default function Header() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-busy={menuState === "opening" || menuState === "closing" || undefined}
             data-state={menuState}
-            className="-mr-1 inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground transition-[background-color,color,transform,opacity] duration-200 ease-soft hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 active:scale-[0.98] lg:hidden"
+            className="-mr-1 inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-background/80 text-foreground shadow-[0_1px_0_rgba(23,23,23,0.04)] backdrop-blur-sm transition-[background-color,color,transform,opacity] duration-200 ease-soft hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 active:scale-[0.98] lg:hidden"
           >
             <span aria-hidden="true" className="relative block h-4 w-6">
               <span
