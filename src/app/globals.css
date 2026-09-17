@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Shared Lives Group — design system tokens
+   Source of truth for the visual language. Page/component code should prefer
+   the semantic tokens below; legacy aliases exist while existing code is
+   absorbed onto them (see docs/design-system.md).
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  /* ── Palette ───────────────────────────────────────────────────────────
+     Derives from the SL monogram (ink-on-paper): the neutrals carry identity.
+     Trans-flag colours are brand accents only, used deliberately and rarely.
+     The "deep" flag tones double as functional accent/danger because they are
+     the accessible steps of the same hues. */
+
+  /* semantics */
+  --color-background: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0efec;
+  --color-foreground: #171717;
+  --color-foreground-soft: #34342f;
+  --color-foreground-muted: #6d6c66;
+  --color-border: #ddddd8;
+
+  --color-accent: #0a6e9b;
+  --color-accent-hover: #075b80;
+  --color-accent-soft: #e5f0f5;
+  --color-focus: #0a6e9b;
+
+  --color-success: #35794e;
+  --color-danger: #a63d64;
+
+  /* brand (trans flag) */
+  --color-brand-blue: #55cdfc;
+  --color-brand-pink: #f7a8b8;
+  --color-brand-blue-deep: #0a6e9b;
+  --color-brand-pink-deep: #a63d64;
+
+  /* legacy aliases — being absorbed onto semantics over time */
+  --color-paper: #faf9f6;
+  --color-muted: #f0efec;
+  --color-ink: #171717;
+  --color-ink-soft: #34342f;
+  --color-ink-muted: #6d6c66;
+  --color-line: #ddddd8;
+  --color-trans-blue: #55cdfc;
+  --color-trans-pink: #f7a8b8;
+  --color-trans-blue-deep: #0a6e9b;
+  --color-trans-pink-deep: #a63d64;
+
+  /* ── Motion tokens ──────────────────────────────────────────────────── */
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@theme inline {
+  --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    font-weight: 400;
+    letter-spacing: -0.008em;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Keep anchored targets clear of the fixed header */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  p,
+  li,
+  dd,
+  dt,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  ::selection {
+    background: var(--color-brand-blue);
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 4px rgba(10, 110, 155, 0.08);
+  }
+
+  img {
+    background: var(--color-surface-muted);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a,
+    button,
+    [role="button"],
+    .media-frame,
+    .media-image,
+    .nav-link,
+    .card-surface {
+      transition-duration: 220ms;
+      transition-timing-function: var(--ease-soft);
+    }
+  }
+}
+
+/* ── Containers ─────────────────────────────────────────────────────────────
+   page        – default content width (76rem)
+   reading     – narrow column for narrative text (42rem)
+   editorial   – wide band for full section layouts (84rem)
+   full-bleed  – do not wrap in a container */
+
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility container-reading {
+  max-width: 42rem;
+}
+
+@utility container-editorial {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility nar-col {
+  max-width: 42rem;
+}
+
+@utility section-pad {
+  padding-block: clamp(4rem, 7vw, 7rem);
+}
+
+/* ── Typography scale ───────────────────────────────────────────────────────
+   Responsive by default via clamp(). Scale is tightened tracking for display
+   sizes, relaxed leading for body copies. */
+
+@utility text-display {
+  font-size: clamp(3rem, 8vw, 6.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+
+@utility text-h1 {
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+
+@utility text-h2 {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+@utility text-h3 {
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+@utility text-h4 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+@utility text-body-lg {
+  font-size: 1.12rem;
+  line-height: 1.7;
+}
+
+@utility text-body {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+@utility text-body-sm {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+@utility text-caption {
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+@utility text-eyebrow {
+  font-family: "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+  font-size: 0.72rem;
+  line-height: 1;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────────
+   Small, deliberate. Two behaviours only, plus the focus outline. Nothing is
+   animated for decoration. */
+
+@utility transition-soft {
+  transition-property: color, background-color, border-color,
+    text-decoration-color, fill, stroke, opacity, box-shadow, transform,
+    filter, backdrop-filter;
+  transition-timing-function: var(--ease-soft);
+  transition-duration: 200ms;
+}
+
+/* Scroll reveal is intentionally lightweight: content remains readable without
+   any JavaScript, and the effect is reduced to a simple, low-cost transition for
+   browsers that do support it. */
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 250ms var(--ease-soft),
+    transform 250ms var(--ease-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+  }
+
+  .media-image,
+  .nav-link,
+  .link-fade,
+  .group-hover\:translate-x-\[2px\],
+  .group-hover\:scale-\[1\.02\],
+  .group-hover\:scale-\[1\.01\] {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Small underline slide for hover states */
+.link-fade {
+  transition:
+    color 250ms var(--ease-soft),
+    opacity 250ms var(--ease-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
